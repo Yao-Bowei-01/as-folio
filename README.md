@@ -1,3 +1,14 @@
+# Academic Techfolio · 姚博为
+
+这是 Bowei Yao 的个人学术主页，基于 dadangnh/as-folio。中文首页位于 `/`，英文首页位于 `/en/`。
+
+- 双击 `Preview.cmd` 即可在本机查看已构建的网站。关闭预览窗口即可结束服务。
+- 首页资料与中英文文案位于 `src/i18n/messages.ts`，论文记录位于 `src/data/papers.bib`。
+- 使用 Node.js 24 或更高版本。在项目目录运行 `node .yarn/releases/yarn-4.13.0.cjs install --immutable` 安装依赖，运行 `node .yarn/releases/yarn-4.13.0.cjs dev` 实时预览，运行 `node .yarn/releases/yarn-4.13.0.cjs build` 生成发布目录 `dist/`。
+- GitHub Pages 使用 `.github/workflows/deploy.yml`。当前配置对应个人域名 `yao-bowei-01.github.io` 的根路径。如部署到项目仓库的子路径，可设置仓库变量 `ASTRO_BASE`。
+
+## as-folio 上游说明
+
 # as-folio
 
 **A clean, responsive Astro template for academic portfolios.**

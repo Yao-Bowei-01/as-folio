@@ -1,0 +1,65 @@
+/* Shared palette for the Techfolio shell and inherited as-folio pages. */
+:root {
+  --tf-bg: #f5f8fc;
+  --tf-surface: #fff;
+  --tf-soft: #eef4fa;
+  --tf-ink: #17243a;
+  --tf-muted: #52647d;
+  --tf-line: #e2eaf3;
+  --tf-blue: #2563eb;
+  --tf-hover: #1d4ed8;
+  --tf-cyan: #0891b2;
+  --tf-violet: #7c3aed;
+  --tf-success: #15803d;
+  --tf-serif: Georgia, 'Noto Serif SC', SimSun, serif;
+  --tf-sans: Inter, Geist, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --tf-mono: 'Geist Mono', 'Source Code Pro', Consolas, monospace;
+}
+html[data-theme='dark'] {
+  --tf-bg: #101925;
+  --tf-surface: #172335;
+  --tf-soft: #203149;
+  --tf-ink: #edf3ff;
+  --tf-muted: #b3c1d5;
+  --tf-line: #31425b;
+  --tf-blue: #88b5ff;
+  --tf-hover: #a7caff;
+  --tf-cyan: #69d3e9;
+}
+html:root, html[data-theme='dark'] {
+  --global-bg-color: var(--tf-bg);
+  --global-card-bg-color: var(--tf-surface);
+  --global-text-color: var(--tf-ink);
+  --global-text-color-light: var(--tf-muted);
+  --global-theme-color: var(--tf-blue);
+  --global-hover-color: var(--tf-hover);
+  --global-divider-color: var(--tf-line);
+  --global-footer-bg-color: var(--tf-bg);
+  --global-footer-text-color: var(--tf-muted);
+  --global-footer-link-color: var(--tf-blue);
+  --font-sans: var(--tf-sans);
+}
+body { font-family: var(--tf-sans); }
+:focus-visible { outline: 2px solid var(--tf-blue); outline-offset: 4px; }
+nav.navbar { background: color-mix(in srgb, var(--tf-surface) 93%, transparent) !important; }
+nav.navbar > .page-container { max-width: 1232px !important; }
+.tf-frame { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+.tf-panel {
+  min-width: 0; border: 1px solid var(--tf-line); border-radius: 20px;
+  padding: clamp(22px, 2.8vw, 38px); background: var(--tf-surface);
+  box-shadow: 0 3px 14px rgb(31 54 90 / .035);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+@media (hover:hover) {
+  .tf-panel:hover { border-color: color-mix(in srgb, var(--tf-blue) 25%, var(--tf-line)); box-shadow:0 8px 24px rgb(31 54 90 / .055); transform: translateY(-2px); }
+}
+@media (max-width: 600px) { .tf-frame { width:calc(100% - 32px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::after, *::before { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+.tf-button{display:inline-flex;align-items:center;justify-content:center;gap:.7em;border-radius:10px;min-height:46px;padding:0 19px;font-size:.9rem;font-weight:650;text-decoration:none;border:1px solid var(--tf-line);background:var(--tf-surface);color:var(--tf-ink)}
+.tf-button.primary{background:var(--tf-blue);border-color:var(--tf-blue);color:var(--tf-surface)}
+.tf-button:hover{border-color:var(--tf-blue);color:var(--tf-hover)}
+.tf-button.primary:hover{background:var(--tf-hover);color:var(--tf-surface)}
+.tf-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+html{scroll-padding-top:90px} @media(max-width:760px){.tf-grid{grid-template-columns:minmax(0,1fr)}}

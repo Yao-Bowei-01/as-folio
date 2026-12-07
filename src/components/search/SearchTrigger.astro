@@ -28,7 +28,21 @@ function flattenNav(items: NavItem[]) {
   });
 }
 
-const navItems = flattenNav(site.navbar.items);
+const en = Astro.url.pathname.slice(site.base.length).startsWith('/en/');
+const locale = en ? 'en' : 'zh-CN';
+const home = en ? '/en/' : '/';
+const navItems = flattenNav(site.navbar.items).map((item, i) => ({
+  ...item,
+  title: site.messages[locale].nav[i] ?? item.title,
+  href:
+    i === 0
+      ? base + home
+      : i === 1
+        ? base + home + '#research'
+        : i === 5
+          ? base + home + '#about'
+          : item.href,
+}));
 
 // ── Content items (indexed at build time for dev-mode title search) ───────────
 type SearchItem = { id: string; title: string; section: string; href: string; keywords: string };
@@ -71,7 +85,7 @@ const allItems: SearchItem[] = [...posts, ...projects, ...teaching];
 <!-- ninja-keys web component -->
 <ninja-keys
   id="ninja-search"
-  placeholder="Search or jump to…"
+  placeholder={site.messages[locale].search}
   hideBreadcrumbs
   data-nav-items={JSON.stringify(navItems)}
   data-content-items={JSON.stringify(allItems)}
@@ -93,11 +107,15 @@ const allItems: SearchItem[] = [...posts, ...projects, ...teaching];
     };
   }
 
+  let searchListeners: AbortController | undefined;
   async function initSearch() {
     await customElements.whenDefined('ninja-keys');
 
     const nk = document.querySelector('#ninja-search') as any;
     if (!nk) return;
+    searchListeners?.abort();
+    searchListeners = new AbortController();
+    const options = { signal: searchListeners.signal };
 
     const el = nk as HTMLElement;
     const navItems: RawItem[] = JSON.parse(el.dataset.navItems ?? '[]');
@@ -112,19 +130,27 @@ const allItems: SearchItem[] = [...posts, ...projects, ...teaching];
 
     // Open on search button click
     document.querySelectorAll('#search-toggle').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        nk.open();
-      });
+      btn.addEventListener(
+        'click',
+        (e) => {
+          e.preventDefault();
+          nk.open();
+        },
+        options,
+      );
     });
 
     // ⌘K / Ctrl+K
-    document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        nk.open();
-      }
-    });
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+          e.preventDefault();
+          nk.open();
+        }
+      },
+      options,
+    );
 
     // Pagefind — lazy-loaded on first search query
     let pagefind: any = null;
@@ -139,42 +165,48 @@ const allItems: SearchItem[] = [...posts, ...projects, ...teaching];
       return pagefind;
     }
 
-    nk.addEventListener('change', async (e: CustomEvent) => {
-      const query = (e.detail?.search ?? '').trim().toLowerCase();
+    nk.addEventListener(
+      'change',
+      async (e: CustomEvent) => {
+        const query = (e.detail?.search ?? '').trim().toLowerCase();
 
-      if (!query) {
-        nk.data = navData;
-        return;
-      }
-
-      // Try Pagefind first (full-text, available after yarn build)
-      const pf = await loadPagefind();
-      if (pf) {
-        const response = await pf.search(query);
-        const results = await Promise.all(response.results.slice(0, 10).map((r: any) => r.data()));
-        if (results.length > 0) {
-          nk.data = results.map((item: any) => ({
-            id: item.url,
-            title: item.meta?.title || item.url,
-            section: 'Search Results',
-            description: item.excerpt?.replace(/<[^>]*>/g, '') ?? '',
-            handler: () => {
-              window.location.href = item.url;
-            },
-          }));
+        if (!query) {
+          nk.data = navData;
           return;
         }
-      }
 
-      // Fallback: filter pre-built title/keyword index (works in dev mode too)
-      const filtered = defaultData.filter((item) => {
-        const raw =
-          contentItems.find((c) => c.id === item.id) ?? navItems.find((n) => n.id === item.id);
-        const haystack = `${item.title} ${raw?.keywords ?? ''}`.toLowerCase();
-        return haystack.includes(query);
-      });
-      nk.data = filtered.length > 0 ? filtered : navData;
-    });
+        // Try Pagefind first (full-text, available after yarn build)
+        const pf = await loadPagefind();
+        if (pf) {
+          const response = await pf.search(query);
+          const results = await Promise.all(
+            response.results.slice(0, 10).map((r: any) => r.data()),
+          );
+          if (results.length > 0) {
+            nk.data = results.map((item: any) => ({
+              id: item.url,
+              title: item.meta?.title || item.url,
+              section: 'Search Results',
+              description: item.excerpt?.replace(/<[^>]*>/g, '') ?? '',
+              handler: () => {
+                window.location.href = item.url;
+              },
+            }));
+            return;
+          }
+        }
+
+        // Fallback: filter pre-built title/keyword index (works in dev mode too)
+        const filtered = defaultData.filter((item) => {
+          const raw =
+            contentItems.find((c) => c.id === item.id) ?? navItems.find((n) => n.id === item.id);
+          const haystack = `${item.title} ${raw?.keywords ?? ''}`.toLowerCase();
+          return haystack.includes(query);
+        });
+        nk.data = filtered.length > 0 ? filtered : navData;
+      },
+      options,
+    );
   }
 
   // Sync .dark class with document theme so ninja-keys uses its built-in dark styles

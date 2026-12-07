@@ -4,8 +4,10 @@ import { defineCollection, z } from 'astro:content';
 // ─── Posts ─────────────────────────────────────────────────────────────────
 
 const posts = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/authored/posts' }),
   schema: z.object({
+    locale: z.enum(['zh-CN', 'en']).default('zh-CN'),
+    translationKey: z.string().optional(),
     title: z.string(),
     date: z.coerce.date(),
     description: z.string().optional(),
@@ -79,8 +81,10 @@ const posts = defineCollection({
 // ─── Projects ──────────────────────────────────────────────────────────────
 
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/authored/projects' }),
   schema: z.object({
+    locale: z.enum(['zh-CN', 'en']).default('zh-CN'),
+    translationKey: z.string().optional(),
     title: z.string(),
     description: z.string().optional(),
     /** Thumbnail image path. */
@@ -109,7 +113,7 @@ const projects = defineCollection({
 // ─── People ────────────────────────────────────────────────────────────────
 
 const people = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/people' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/authored/people' }),
   schema: z.object({
     name: z.string(),
     role: z.string(),
@@ -135,7 +139,7 @@ const people = defineCollection({
 // ─── Teaching ──────────────────────────────────────────────────────────────
 
 const teaching = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/teaching' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/authored/teaching' }),
   schema: z.object({
     title: z.string(),
     /** Short code like 'PHY 101'. */
@@ -157,7 +161,7 @@ const teaching = defineCollection({
 // ─── Announcements ─────────────────────────────────────────────────────────
 
 const announcements = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/announcements' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/authored/announcements' }),
   schema: z.object({
     date: z.coerce.date(),
     /** Pin this announcement to the top. */
@@ -170,7 +174,7 @@ const announcements = defineCollection({
 // ─── Books ─────────────────────────────────────────────────────────────────
 
 const books = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/books' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/authored/books' }),
   schema: z.object({
     title: z.string(),
     author: z.string(),

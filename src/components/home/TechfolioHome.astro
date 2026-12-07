@@ -1,0 +1,690 @@
+---
+import { site } from '@config/site';
+import Base from '@layouts/Base.astro';
+import { withBase } from '@utils/base';
+import { getAuthors, getBoolField, getTitle, parseBibtex } from '@utils/bibtex';
+import { readingTime } from '@utils/reading-time';
+import { getCollection } from 'astro:content';
+
+import raw from '../../data/papers.bib?raw';
+import type { Locale } from '../../i18n/routes';
+import KinematicPlate from './KinematicPlate.astro';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = site.messages[locale];
+const papers = parseBibtex(raw).sort((a, b) => Number(b.fields.year) - Number(a.fields.year));
+const selected = papers.filter((p) => getBoolField(p, 'selected'));
+const recent = papers.find((paper) => paper.key === site.home.recentPaper);
+const mine = (author: string) => author === site.author.name;
+const firstAuthorCount = papers.filter((p) => mine(getAuthors(p).split(', ')[0])).length;
+const projects = (await getCollection('projects'))
+  .filter((p) => p.data.locale === locale)
+  .sort((a, b) => (a.data.importance ?? 999) - (b.data.importance ?? 999))
+  .slice(0, 4);
+const posts = (await getCollection('posts'))
+  .filter((p) => !p.data.draft && !p.data.hidden && p.data.locale === locale)
+  .sort((a, b) => +b.data.date - +a.data.date)
+  .slice(0, 3);
+const paperPath = (key: string) => withBase('/publications/' + key + '/');
+const github = 'https://github.com/' + site.socials.github_username;
+---
+
+<Base title={ui.nameTitle} description={ui.bio} isHome>
+  <div class="home tf-frame">
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <p class="discipline"><span></span> ROBOTICS <i>/</i> MOTION CONTROL</p>
+        <h1 id="name">
+          {ui.name}<small lang={locale === 'en' ? 'zh-CN' : 'en'}>{ui.roman}</small>
+        </h1>
+        <p class="role">{ui.role}</p><p class="org">{ui.org}</p>
+        <p class="bio">{ui.bio}</p>
+        <ul class="interests" aria-label={ui.research}>
+          {ui.interests.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="actions">
+          <a class="tf-button primary" href="#publications"
+            >{ui.papers}<span aria-hidden="true">↓</span></a
+          >
+          <a class="tf-button" download href={withBase(site.cv.pdfPath)}
+            >{ui.cv}<svg aria-hidden="true" viewBox="0 0 24 24"
+              ><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"></path></svg
+            ></a
+          >
+        </div>
+      </div>
+      <div class="visual">
+        <KinematicPlate label={ui.diagram} />
+        <div class="stats">
+          <div><b>{papers.length.toString().padStart(2, '0')}</b><span>{ui.record}</span></div><div>
+            <b>{firstAuthorCount.toString().padStart(2, '0')}</b><span>{ui.first}</span>
+          </div><a href={github} rel="me">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+    <div class="tf-grid">
+      <section class="tf-panel focus wide" id="research" data-reveal>
+        <header><p class="overline">RESEARCH FOCUS</p><h2>{ui.research}</h2></header>
+        <div class="topiclist">
+          {
+            ui.topics.map((t) => (
+              <div>
+                <>
+                  <a href={paperPath(t.key)}>
+                    <>
+                      <h3>{t.name}</h3>
+                      <span aria-hidden="true">↗</span>
+                    </>
+                  </a>
+                  <p>{t.body}</p>
+                </>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+      {
+        recent && (
+          <section class="tf-panel now narrow" data-reveal>
+            <header>
+              <>
+                <p class="overline">RECENT WORK</p>
+                <span class="recent-id">
+                  {recent.fields.abbr} / {recent.fields.year}
+                </span>
+              </>
+            </header>
+            <>
+              <h2>{ui.nowTitle}</h2>
+              <p>{ui.nowBody}</p>
+              <a class="textlink" href={paperPath(recent.key)}>
+                {ui.publicationLink} <span aria-hidden="true">↗</span>
+              </a>
+            </>
+          </section>
+        )
+      }
+      <section class="tf-panel publications full" id="publications" data-reveal>
+        <header class="headrow">
+          <div><p class="overline">PUBLICATIONS</p><h2>{ui.selected}</h2></div><a
+            class="textlink"
+            href={withBase('/publications/')}>{ui.all} <span aria-hidden="true">→</span></a
+          >
+        </header>
+        {
+          selected.map((p) => (
+            <article class="paper">
+              <aside class="venue">
+                <>
+                  <strong>{p.fields.abbr}</strong>
+                  <time>{p.fields.year}</time>
+                </>
+              </aside>
+              <div class="papertext">
+                <>
+                  <h3>
+                    <a href={paperPath(p.key)}>{getTitle(p)}</a>
+                  </h3>
+                  <p>
+                    {getAuthors(p)
+                      .split(', ')
+                      .map((a, i) => (
+                        <>
+                          {i > 0 ? ', ' : ''}
+                          {mine(a) ? <b>{a}</b> : a}
+                        </>
+                      ))}
+                  </p>
+                </>
+              </div>
+              {p.fields.doi && (
+                <a
+                  class="doi"
+                  href={'https://doi.org/' + p.fields.doi}
+                  aria-label={'DOI · ' + getTitle(p)}
+                >
+                  DOI ↗
+                </a>
+              )}
+            </article>
+          ))
+        }
+      </section>
+      <section id="about" class="tf-panel wide" data-reveal>
+        <header class="headrow">
+          <div><p class="overline">ACADEMIC PATH</p><h2>{ui.education}</h2></div><a
+            class="textlink"
+            href={withBase('/cv/')}>{ui.fullCV} →</a
+          >
+        </header>
+        <ol class="timeline">
+          {
+            ui.timeline.map(([date, name, school]) => (
+              <li>
+                <>
+                  <time>{date}</time>
+                  <div>
+                    <>
+                      <h3>{name}</h3>
+                      <p>{school}</p>
+                    </>
+                  </div>
+                </>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+      <div class="stack narrow">
+        <section class="tf-panel mini" data-reveal>
+          <p class="overline">PROJECTS</p><div class="headrow">
+            <h2>{ui.projects}</h2><a
+              class="textlink"
+              aria-label={ui.projects}
+              href={withBase('/projects/')}>→</a
+            >
+          </div>
+          {
+            projects.length ? (
+              projects.map((p) => (
+                <div>
+                  <>
+                    <a href={p.data.redirect || withBase('/projects/' + p.id + '/')}>
+                      {p.data.title}
+                    </a>
+                    <p>{p.data.description}</p>
+                  </>
+                </div>
+              ))
+            ) : (
+              <p>{ui.noProjects}</p>
+            )
+          }
+        </section>
+        <section class="tf-panel mini" data-reveal>
+          <p class="overline">NOTEBOOK</p><div class="headrow">
+            <h2>{ui.posts}</h2><a class="textlink" aria-label={ui.posts} href={withBase('/blog/')}
+              >→</a
+            >
+          </div>
+          {
+            posts.length ? (
+              posts.map((p) => (
+                <div>
+                  <>
+                    <a href={withBase('/blog/' + p.id + '/')}>{p.data.title}</a>
+                    <p>
+                      {p.data.date.toLocaleDateString(locale)} · {p.data.categories.join(' / ')} ·{' '}
+                      {readingTime(p.body ?? '')} min
+                    </p>
+                    <p>{p.data.description}</p>
+                  </>
+                </div>
+              ))
+            ) : (
+              <p>{ui.noPosts}</p>
+            )
+          }
+        </section>
+      </div>
+    </div>
+    <section class="contact">
+      <div><p class="overline">CONTACT</p><h2>{ui.contact}</h2></div><div class="contactlinks">
+        {site.socials.email && <a href={'mailto:' + site.socials.email}>Email ↗</a>}{
+          site.socials.scholar_userid && (
+            <a href={'https://scholar.google.com/citations?user=' + site.socials.scholar_userid}>
+              Google Scholar ↗
+            </a>
+          )
+        }{
+          site.socials.orcid_id && (
+            <a href={'https://orcid.org/' + site.socials.orcid_id}>ORCID ↗</a>
+          )
+        }
+        <a href={github} rel="me">GitHub ↗</a>
+      </div>
+    </section>
+  </div>
+</Base>
+<script>
+  function reveal() {
+    if (
+      !('IntersectionObserver' in window) ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting) {
+            entry.target.classList.add('entered');
+            observer.unobserve(entry.target);
+          }
+      },
+      { threshold: 0.08 },
+    );
+    document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+    document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
+  }
+  document.addEventListener('astro:page-load', reveal);
+</script>
+<style>
+  .home {
+    padding-top: clamp(30px, 4vw, 65px);
+    padding-bottom: 12px;
+    color: var(--tf-ink);
+    font-family: var(--tf-sans);
+  }
+  .home :is(h1, h2, h3, p, figure, ol) {
+    margin: 0;
+  }
+  .home h1,
+  .home h2,
+  .home h3 {
+    color: var(--tf-ink);
+    font-family: var(--tf-sans);
+    font-weight: 680;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 90px);
+    align-items: center;
+    margin: 0 0 clamp(35px, 4.2vw, 65px);
+  }
+  .intro {
+    animation: rise 0.65s ease both;
+  }
+  .discipline,
+  .overline,
+  .recent-id,
+  .venue,
+  .timeline time,
+  .doi {
+    font-family: var(--tf-mono);
+  }
+  .discipline,
+  .overline {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-weight: 650;
+    color: var(--tf-muted);
+  }
+  .discipline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--tf-blue);
+    line-height: 1.5;
+  }
+  .discipline span {
+    width: 25px;
+    height: 2px;
+    background: currentColor;
+  }
+  .discipline i {
+    font-style: normal;
+    color: var(--tf-muted);
+  }
+  .home h1 {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: clamp(54px, 5.7vw, 84px);
+    line-height: 1.15;
+    letter-spacing: -0.055em;
+    margin: 21px 0 17px;
+  }
+  .home h1 small {
+    font: italic 400 clamp(23px, 2.3vw, 35px)/1.2 var(--tf-serif);
+    color: var(--tf-blue);
+    letter-spacing: -0.045em;
+  }
+  .home .role {
+    font-size: clamp(18px, 1.6vw, 25px);
+    font-weight: 650;
+    line-height: 1.4;
+  }
+  .home .org {
+    color: var(--tf-muted);
+    font-size: 15px;
+    margin-top: 5px;
+  }
+  .home .bio {
+    max-width: 550px;
+    margin: 17px 0 21px;
+    color: var(--tf-muted);
+    font-size: 16px;
+    line-height: 1.9;
+  }
+  .actions,
+  .stats,
+  .stats > div,
+  .headrow,
+  .now header,
+  .contact,
+  .contactlinks {
+    display: flex;
+    align-items: center;
+  }
+  .interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 14px;
+    padding: 0;
+    list-style: none;
+    margin: 0 0 17px;
+    color: var(--tf-muted);
+    font-size: 12px;
+  }
+  .interests li::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--tf-cyan);
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .overline {
+    text-decoration: none;
+  }
+  .actions {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .actions svg {
+    width: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .visual {
+    animation: rise 0.8s ease both;
+  }
+  .stats {
+    padding: 16px 5px 0;
+    gap: clamp(14px, 2vw, 29px);
+  }
+  .stats > div {
+    gap: 8px;
+  }
+  .stats b {
+    font: 600 23px var(--tf-mono);
+    letter-spacing: -0.09em;
+  }
+  .stats span,
+  .stats a {
+    font-size: 12px;
+    color: var(--tf-muted);
+  }
+  .stats a {
+    margin-left: auto;
+    color: var(--tf-ink);
+    text-decoration: none;
+    font-weight: 650;
+  }
+  .wide {
+    grid-column: span 7;
+  }
+  .narrow {
+    grid-column: span 5;
+  }
+  .full {
+    grid-column: 1/-1;
+  }
+  .tf-panel {
+    scroll-margin-top: 24px;
+  }
+  .home h2 {
+    font-size: clamp(23px, 2vw, 32px);
+    line-height: 1.3;
+    letter-spacing: -0.045em;
+  }
+  .home h3 {
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: -0.018em;
+  }
+  .overline {
+    margin-bottom: 9px !important;
+    color: var(--tf-blue);
+  }
+  .topiclist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-top: 24px;
+  }
+  .topiclist > div + div {
+    border-left: 1px solid var(--tf-line);
+    padding-left: 22px;
+  }
+  .topiclist a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--tf-blue);
+    text-decoration: none;
+  }
+  .topiclist p,
+  .now > p,
+  .paper p,
+  .timeline p,
+  .mini > p:last-child {
+    color: var(--tf-muted);
+    line-height: 1.8;
+    font-size: 14px;
+  }
+  .topiclist p {
+    margin-top: 7px;
+  }
+  .now {
+    background: color-mix(in srgb, var(--tf-cyan) 6%, var(--tf-surface));
+    border-color: color-mix(in srgb, var(--tf-cyan) 19%, var(--tf-line));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .now header,
+  .headrow,
+  .contact {
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .now header {
+    width: 100%;
+    margin-bottom: 14px;
+  }
+  .now .overline {
+    margin: 0 !important;
+  }
+  .recent-id {
+    font-size: 11px;
+    color: var(--tf-muted);
+  }
+  .now h2 {
+    font-size: clamp(23px, 2.2vw, 34px);
+  }
+  .now > p {
+    margin: 10px 0 15px;
+  }
+  .textlink,
+  .doi,
+  .contactlinks a {
+    font-size: 13px;
+    color: var(--tf-blue);
+    text-decoration: none;
+    font-weight: 650;
+  }
+  .now > .textlink {
+    margin-top: auto;
+  }
+  .home a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .home .tf-button:hover {
+    text-decoration: none;
+  }
+  .publications header {
+    margin-bottom: 12px;
+  }
+  .paper {
+    display: grid;
+    grid-template-columns: 83px 1fr auto;
+    align-items: center;
+    gap: 22px;
+    padding: 19px 0;
+    border-top: 1px solid var(--tf-line);
+  }
+  .paper:last-child {
+    padding-bottom: 0;
+  }
+  .paper a:not(.doi) {
+    color: var(--tf-ink);
+    text-decoration: none;
+  }
+  .paper h3 a:hover {
+    color: var(--tf-blue);
+  }
+  .venue {
+    font-size: 12px;
+    color: var(--tf-blue);
+  }
+  .venue time {
+    display: block;
+    color: var(--tf-muted);
+    font-size: 12px;
+    margin-top: 3px;
+  }
+  .papertext h3 {
+    font-size: clamp(16px, 1.55vw, 21px);
+  }
+  .paper p {
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .doi {
+    white-space: nowrap;
+  }
+  .timeline {
+    list-style: none;
+    padding: 0;
+  }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 17px;
+    padding-top: 20px;
+  }
+  .timeline time {
+    font-size: 12px;
+    line-height: 2;
+    color: var(--tf-muted);
+  }
+  .stack {
+    display: grid;
+    gap: 18px;
+  }
+  .mini {
+    padding-block: 23px;
+  }
+  .mini h2 {
+    font-size: 22px;
+  }
+  .mini > p:last-child {
+    margin-top: 6px;
+  }
+  .contact {
+    padding: 40px 0;
+  }
+  .contactlinks {
+    gap: 16px;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .entered {
+    animation: rise 0.48s ease-out;
+  }
+  .entered:nth-child(even) {
+    animation-delay: 0.04s;
+  }
+  @media (max-width: 970px) {
+    .stats {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topiclist {
+      grid-template-columns: auto;
+      gap: 14px;
+    }
+    .topiclist > div + div {
+      border: 0;
+      padding: 0;
+    }
+    .timeline li {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(48px, 10vw, 67px);
+    }
+    .wide,
+    .narrow,
+    .full {
+      grid-column: 1/-1;
+    }
+    .home {
+      padding-top: 32px;
+    }
+    .stats {
+      gap: 20px;
+    }
+    .paper {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 10px;
+    }
+    .venue {
+      grid-column: 1/-1;
+    }
+    .venue time {
+      display: inline;
+      margin-left: 8px;
+    }
+    .headrow {
+      align-items: baseline;
+    }
+    .home h3 {
+      overflow-wrap: anywhere;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .intro,
+    .visual,
+    .entered {
+      animation: none;
+    }
+  }
+</style>

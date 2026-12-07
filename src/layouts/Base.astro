@@ -7,6 +7,8 @@ import SearchTrigger from '@components/search/SearchTrigger.astro';
 import { site } from '@config/site';
 import { ClientRouter } from 'astro:transitions';
 
+import { homePaths, localeFromPath } from '../i18n/routes';
+
 interface Props {
   title?: string;
   description?: string;
@@ -28,6 +30,7 @@ const {
   isHome = false,
 } = Astro.props;
 
+const locale = localeFromPath(Astro.url.pathname.slice(site.base.length));
 const pageTitle = title === site.author.name ? title : `${title} | ${site.author.name}`;
 const canonicalURL = new URL(Astro.url.pathname, site.url);
 // Prepend base path to root-relative images before resolving to absolute URL
@@ -68,7 +71,7 @@ const personJsonLd = isHome ? JSON.stringify({
 ---
 
 <!doctype html>
-<html lang={site.lang} data-theme="light">
+<html lang={locale} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -77,10 +80,11 @@ const personJsonLd = isHome ? JSON.stringify({
 
     <link rel="canonical" href={canonicalURL} />
     <title>{pageTitle}</title>
+    {isHome && Object.entries(homePaths).map(([lang, path]) => <link rel="alternate" hreflang={lang} href={new URL(site.base + path, site.url)} />)}
+    {isHome && <link rel="alternate" hreflang="x-default" href={new URL(site.base + '/', site.url)} />}
 
     <!-- Favicon -->
     <link rel="icon" href={`${site.base}/favicon.svg`} type="image/svg+xml" />
-    <link rel="alternate icon" href={`${site.base}/favicon.ico`} />
 
     <!-- Fonts are self-hosted via Fontsource (imported in global.css) — no FOUT -->
 
@@ -216,13 +220,13 @@ const personJsonLd = isHome ? JSON.stringify({
       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-50 px-4 py-2 rounded"
       style="background-color: var(--global-theme-color); color: var(--global-hover-text-color);"
     >
-      Skip to main content
+      {site.messages[locale].skip}
     </a>
 
     <Navbar />
 
     <!-- ⌘K Search (ninja-keys + Pagefind) — persisted across View Transitions -->
-    {site.features.search && <SearchTrigger transition:persist />}
+    {site.features.search && <SearchTrigger />}
 
     <main id="main-content" class="flex-1" data-pagefind-body>
       <slot />

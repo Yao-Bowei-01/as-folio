@@ -1,164 +1,75 @@
 {
-  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
-    "name": "Albert Einstein",
-    "label": "Theoretical Physicist",
-    "email": "einstein@example.com",
-    "phone": "",
-    "url": "https://example.github.io",
-    "summary": "Theoretical physicist who developed the theory of relativity. Nobel Prize Laureate in Physics (1921). Known for mass-energy equivalence E = mc².",
-    "location": {
-      "address": "Einstein Drive",
-      "postalCode": "08540",
-      "city": "Princeton",
-      "countryCode": "US",
-      "region": "New Jersey"
-    },
+    "name": "姚博为 · Bowei Yao",
+    "label": "控制科学与工程博士研究生",
+    "summary": "我的研究围绕机械臂运动规划与控制展开，关注机械臂如何在给定时间和性能约束下跟踪轨迹，以及如何在存在障碍物的环境中规划运动。",
+    "url": "https://github.com/Yao-Bowei-01",
     "profiles": [
       {
         "network": "GitHub",
-        "username": "example",
-        "url": "https://github.com/example"
+        "username": "Yao-Bowei-01",
+        "url": "https://github.com/Yao-Bowei-01"
       }
     ]
   },
   "education": [
     {
-      "institution": "University of Zurich",
-      "url": "https://www.uzh.ch",
-      "area": "Physics",
-      "studyType": "PhD",
-      "startDate": "1900-01-01",
-      "endDate": "1905-01-01",
-      "courses": []
+      "institution": "哈尔滨工业大学 · 航天学院",
+      "area": "控制科学与工程",
+      "studyType": "博士研究生（硕博连读）",
+      "startDate": "2025-09"
     },
     {
-      "institution": "ETH Zurich",
-      "url": "https://ethz.ch",
-      "area": "Mathematics and Physics",
-      "studyType": "Teaching Diploma",
-      "startDate": "1896-01-01",
-      "endDate": "1900-01-01",
-      "courses": []
-    }
-  ],
-  "work": [
-    {
-      "name": "Institute for Advanced Study",
-      "position": "Professor",
-      "url": "https://www.ias.edu",
-      "startDate": "1933-01-01",
-      "endDate": "",
-      "summary": "Conducted research on unified field theory and contributed to foundational debates in quantum mechanics.",
-      "highlights": [
-        "Developed unified field theory research program",
-        "Mentored physicists and mathematicians",
-        "Contributed to quantum mechanics foundations debate"
-      ]
+      "institution": "哈尔滨工业大学 · 航天学院",
+      "area": "电子信息",
+      "studyType": "硕士研究生阶段",
+      "startDate": "2023-09",
+      "endDate": "2025"
     },
     {
-      "name": "University of Berlin",
-      "position": "Professor and Director, Kaiser Wilhelm Institute",
-      "startDate": "1914-01-01",
-      "endDate": "1933-01-01",
-      "summary": "Developed general theory of relativity. Awarded Nobel Prize in Physics 1921.",
-      "highlights": [
-        "Completed general theory of relativity (1915)",
-        "Predicted gravitational waves and black holes",
-        "Nobel Prize in Physics, 1921"
-      ]
-    },
-    {
-      "name": "Swiss Patent Office",
-      "position": "Technical Expert",
-      "startDate": "1902-01-01",
-      "endDate": "1909-01-01",
-      "summary": "Evaluated patent applications while producing four landmark physics papers in 1905.",
-      "highlights": [
-        "Published special relativity paper (1905)",
-        "Published photoelectric effect paper, later basis of 1921 Nobel Prize",
-        "Published Brownian motion paper",
-        "Derived E = mc²"
-      ]
-    }
-  ],
-  "awards": [
-    {
-      "title": "Nobel Prize in Physics",
-      "date": "1921-11-09",
-      "awarder": "Royal Swedish Academy of Sciences",
-      "summary": "For services to theoretical physics, and especially for his discovery of the law of the photoelectric effect."
-    },
-    {
-      "title": "Copley Medal",
-      "date": "1925-11-30",
-      "awarder": "Royal Society"
-    },
-    {
-      "title": "Max Planck Medal",
-      "date": "1929-01-01",
-      "awarder": "German Physical Society"
+      "institution": "哈尔滨工业大学 · 机电工程学院",
+      "area": "机械设计制造及其自动化",
+      "studyType": "工学学士",
+      "startDate": "2019-08",
+      "endDate": "2023-06"
     }
   ],
   "publications": [
     {
-      "name": "On the Electrodynamics of Moving Bodies",
-      "publisher": "Annalen der Physik",
-      "releaseDate": "1905-06-30",
-      "url": "https://doi.org/10.1002/andp.19053221004",
-      "summary": "The special theory of relativity."
+      "name": "APF-Guided PPO for Obstacle Avoidance and Trajectory Planning of Manipulators",
+      "publisher": "2026 38th Chinese Control and Decision Conference (CCDC)",
+      "releaseDate": "2026",
+      "url": "https://ieeexplore.ieee.org/document/11560488/"
     },
     {
-      "name": "Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?",
-      "publisher": "Physical Review",
-      "releaseDate": "1935-05-15",
-      "url": "https://doi.org/10.1103/PhysRev.47.777",
-      "summary": "The EPR paradox paper, co-authored with Podolsky and Rosen."
+      "name": "Predefined-Time Sliding Mode Control for Manipulators Based on Fully Actuated Systems",
+      "publisher": "2026 5th Conference on Fully Actuated System Theory and Applications (FASTA)",
+      "releaseDate": "2026",
+      "url": "https://ieeexplore.ieee.org/document/11548798/"
+    },
+    {
+      "name": "A Fuzzy Logic-Based Adaptive Fusion Algorithm for GNSS/IMU in Conductor Galloping Monitoring",
+      "publisher": "2026 5th Conference on Fully Actuated System Theory and Applications (FASTA)",
+      "releaseDate": "2026",
+      "url": "https://ieeexplore.ieee.org/document/11549093/"
+    },
+    {
+      "name": "When Size Matters: Balancing Storage and Performance in Continual Learning",
+      "publisher": "2025 China Automation Congress (CAC)",
+      "releaseDate": "2025",
+      "url": "https://ieeexplore.ieee.org/document/11487911/"
+    },
+    {
+      "name": "Prescribed Instant Convergence Control for Multi-DOF Manipulators with Prescribed Performance",
+      "publisher": "2025 44th Chinese Control Conference (CCC)",
+      "releaseDate": "2025",
+      "url": "https://ieeexplore.ieee.org/document/11178676/"
+    },
+    {
+      "name": "Adaptive RBFNN-Based Fast Fixed-Time Backstepping Control for Robotic Manipulators",
+      "publisher": "2024 China Automation Congress (CAC)",
+      "releaseDate": "2024",
+      "url": "https://ieeexplore.ieee.org/document/10865156/"
     }
-  ],
-  "skills": [
-    {
-      "name": "Theoretical Physics",
-      "level": "Master",
-      "keywords": [
-        "General Relativity",
-        "Special Relativity",
-        "Quantum Mechanics",
-        "Statistical Mechanics"
-      ]
-    },
-    {
-      "name": "Mathematics",
-      "keywords": ["Differential Geometry", "Tensor Calculus", "Riemannian Geometry"]
-    }
-  ],
-  "languages": [
-    {
-      "language": "German",
-      "fluency": "Native speaker"
-    },
-    {
-      "language": "English",
-      "fluency": "Fluent"
-    },
-    {
-      "language": "French",
-      "fluency": "Proficient"
-    }
-  ],
-  "interests": [
-    {
-      "name": "Music",
-      "keywords": ["Violin", "Mozart", "Bach"]
-    },
-    {
-      "name": "Philosophy",
-      "keywords": ["Spinoza", "Mach", "Kant"]
-    }
-  ],
-  "meta": {
-    "canonical": "https://raw.githubusercontent.com/jsonresume/resume-schema/master/schema.json",
-    "version": "v1.0.0",
-    "lastModified": "2024-01-01T00:00:00Z"
-  }
+  ]
 }

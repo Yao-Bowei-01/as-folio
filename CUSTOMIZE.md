@@ -816,3 +816,11 @@ footer: {
 | `'hidden'` | Footer is not rendered at all                                                             |
 
 When `'sticky'`, the body automatically gains `padding-bottom` to prevent page content from being obscured by the footer. The back-to-top button is also repositioned to sit above it.
+
+## Academic Techfolio
+
+Edit the profile, homepage labels and research topics in `src/i18n/messages.ts` (exposed by `site.messages`). The homepage and shared navigation use the tokens in `src/styles/_bento.css`. Chinese is served from `/` and English from `/en/`. Publication cards are selected with `selected = {true}` in `src/data/papers.bib`. Set `ASTRO_SITE` and `ASTRO_BASE` for another Pages destination.
+
+New public articles and projects go in `src/content/authored/posts/` and `src/content/authored/projects/`. Set `locale` to `zh-CN` or `en` and use the same `translationKey` on translations. The original template examples are outside the published collections. Replace `public/assets/pdf/bowei-yao-cv.pdf` when you update the downloadable CV.
+
+在 Windows 上双击 `Preview.cmd` 可在浏览器中预览最近一次构建。更新内容后，可在项目目录运行 `node .yarn/releases/yarn-4.13.0.cjs build`，再打开预览。需要实时预览时，将 `build` 换成 `dev`。

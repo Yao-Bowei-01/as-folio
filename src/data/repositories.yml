@@ -1,13 +1,3 @@
-github_users:
-  - torvalds
-  - dadangnh
-
-github_repos:
-  - dadangnh/as-folio
-  - torvalds/linux
-  - git/git
-  - python/cpython
-  - astro/astro
-  - tailwindlabs/tailwindcss
-
+github_users: [Yao-Bowei-01]
+github_repos: []
 repo_description_lines_max: 2

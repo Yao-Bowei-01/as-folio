@@ -1,129 +1,99 @@
-# RenderCV YAML format — https://docs.rendercv.com/
-# Used by the CV page when site.cv.format is 'rendercv'.
-
 cv:
-  name: Albert Einstein
-  location: Princeton, NJ
-  email: einstein@example.com
-  phone: tel:+1-000-000-0000
-  website: https://example.github.io
-  summary: A German-born theoretical physicist widely regarded as one of the greatest scientists of all time. Best known for developing the theory of relativity, the most important pillar along with quantum mechanics of modern physics.
+  name: 姚博为 · Bowei Yao
+  website: https://github.com/Yao-Bowei-01
+  summary: 我的研究围绕机械臂运动规划与控制展开，关注机械臂如何在给定时间和性能约束下跟踪轨迹，以及如何在存在障碍物的环境中规划运动。
   social_networks:
     - network: GitHub
-      username: example
-    - network: LinkedIn
-      username: example
-
+      username: Yao-Bowei-01
   sections:
     education:
-      - institution: University of Zurich
-        area: Physics
-        degree: PhD
-        start_date: 1900
-        end_date: 1905
-        highlights:
-          - 'Thesis: "A New Determination of Molecular Dimensions"'
-          - 'Supervisor: Alfred Kleiner'
-
-      - institution: ETH Zurich
-        area: Mathematics and Physics Teaching Diploma
-        degree: Diploma
-        start_date: 1896
-        end_date: 1900
-
-    experience:
-      - company: Institute for Advanced Study
-        position: Professor
-        location: Princeton, NJ
-        start_date: 1933
+      - institution: 哈尔滨工业大学 · 航天学院
+        area: 控制科学与工程
+        degree: 博士研究生（硕博连读）
+        start_date: 2025-09
         end_date: present
+      - institution: 哈尔滨工业大学 · 航天学院
+        area: 电子信息
+        degree: 硕士研究生阶段
+        start_date: 2023-09
+        end_date: '2025'
         highlights:
-          - Developed unified field theory research program
-          - Mentored generations of physicists and mathematicians
-          - Contributed to foundations of quantum mechanics debates
-
-      - company: University of Berlin
-        position: Professor and Director
-        location: Berlin, Germany
-        start_date: 1914
-        end_date: 1933
-        highlights:
-          - Developed the general theory of relativity (1915)
-          - Predicted gravitational waves and black holes
-          - Awarded Nobel Prize in Physics (1921)
-
-      - company: University of Zurich
-        position: Associate Professor
-        location: Zurich, Switzerland
-        start_date: 1909
-        end_date: 1911
-
-      - company: Swiss Patent Office
-        position: Technical Expert (Third Class)
-        location: Bern, Switzerland
-        start_date: 1902
-        end_date: 1909
-        highlights:
-          - Evaluated patent applications while conducting independent research
-          - Published four landmark papers in 1905 (Annus Mirabilis)
-
+          - 2025 年转入博士阶段
+      - institution: 哈尔滨工业大学 · 机电工程学院
+        area: 机械设计制造及其自动化
+        degree: 工学学士
+        start_date: 2019-08
+        end_date: 2023-06
     publications:
-      - title: 'On the Electrodynamics of Moving Bodies'
+      - title: APF-Guided PPO for Obstacle Avoidance and Trajectory Planning of Manipulators
         authors:
-          - Albert Einstein
-        doi: 10.1002/andp.19053221004
-        date: 1905-06
-        journal: Annalen der Physik
-
-      - title: 'Does the Inertia of a Body Depend Upon Its Energy Content?'
+          - Bowei Yao
+          - Zhuang Liu
+          - Fuxing Zhu
+          - Yuqiang Wu
+          - Liheng Tuo
+          - Jianxing Liu
+        journal: 2026 38th Chinese Control and Decision Conference (CCDC)
+        date: '2026'
+        url: https://ieeexplore.ieee.org/document/11560488/
+        doi: 10.1109/ccdc69976.2026.11560488
+      - title: Predefined-Time Sliding Mode Control for Manipulators Based on Fully Actuated Systems
         authors:
-          - Albert Einstein
-        doi: 10.1002/andp.19053231314
-        date: 1905-09
-        journal: Annalen der Physik
-
-      - title: 'Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?'
+          - Junyao Zang
+          - Zhuang Liu
+          - Bowei Yao
+          - Yuqiang Wu
+          - Liheng Tuo
+          - Xiangyu Shao
+          - Chengwei Wu
+          - Jianxing Liu
+        journal: 2026 5th Conference on Fully Actuated System Theory and Applications (FASTA)
+        date: '2026'
+        url: https://ieeexplore.ieee.org/document/11548798/
+        doi: 10.1109/fasta70174.2026.11548798
+      - title: A Fuzzy Logic-Based Adaptive Fusion Algorithm for GNSS/IMU in Conductor Galloping Monitoring
         authors:
-          - Albert Einstein
-          - Boris Podolsky
-          - Nathan Rosen
-        doi: 10.1103/PhysRev.47.777
-        date: 1935-05
-        journal: Physical Review
-
-      - title: 'On the General Theory of Relativity'
+          - Deshan Kong
+          - Hao Chen
+          - Bo Yu
+          - Bowei Yao
+          - Xiaoning Shen
+        journal: 2026 5th Conference on Fully Actuated System Theory and Applications (FASTA)
+        date: '2026'
+        url: https://ieeexplore.ieee.org/document/11549093/
+        doi: 10.1109/fasta70174.2026.11549093
+      - title: 'When Size Matters: Balancing Storage and Performance in Continual Learning'
         authors:
-          - Albert Einstein
-        date: 1915-11
-        journal: Prussian Academy of Sciences
-
-    awards:
-      - name: Nobel Prize in Physics
-        date: '1921'
-        issuer: Royal Swedish Academy of Sciences
-        highlights:
-          - 'For services to theoretical physics, and especially for his discovery of the law of the photoelectric effect'
-
-      - name: Copley Medal
-        date: '1925'
-        issuer: Royal Society
-
-      - name: Max Planck Medal
-        date: '1929'
-        issuer: German Physical Society
-
-    skills:
-      - label: Theoretical Physics
-        details: General Relativity, Special Relativity, Quantum Mechanics, Statistical Mechanics
-      - label: Mathematics
-        details: Differential Geometry, Tensor Calculus, Riemannian Geometry
-      - label: Languages
-        details: German (native), English (fluent), French (proficient)
-
-    interests:
-      - label: Music
-        details: Violin, Mozart, Bach
-      - label: Philosophy
-        details: Spinoza, Mach, Kant
-      - label: Sailing
-        details: Long Island Sound, Swiss lakes
+          - Fangyuan Li
+          - Jiyuan Kuang
+          - Bowei Yao
+          - Yiang Luo
+          - Jianxing Liu
+        journal: 2025 China Automation Congress (CAC)
+        date: '2025'
+        url: https://ieeexplore.ieee.org/document/11487911/
+        doi: 10.1109/cac67268.2025.11487911
+      - title: Prescribed Instant Convergence Control for Multi-DOF Manipulators with Prescribed Performance
+        authors:
+          - Bowei Yao
+          - Xiaoning Shen
+          - Chaoqun Song
+          - Zhuang Liu
+          - Yabin Gao
+          - Jianxing Liu
+        journal: 2025 44th Chinese Control Conference (CCC)
+        date: '2025'
+        url: https://ieeexplore.ieee.org/document/11178676/
+        doi: 10.23919/ccc64809.2025.11178676
+      - title: Adaptive RBFNN-Based Fast Fixed-Time Backstepping Control for Robotic Manipulators
+        authors:
+          - Bowei Yao
+          - Zhuang Liu
+          - Qiaoman Zhu
+          - Ouyang Zhang
+          - Weiliang Chen
+          - Jianxing Liu
+        journal: 2024 China Automation Congress (CAC)
+        date: '2024'
+        url: https://ieeexplore.ieee.org/document/10865156/
+        doi: 10.1109/cac63892.2024.10865156

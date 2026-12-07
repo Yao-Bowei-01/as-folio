@@ -75,6 +75,12 @@ export async function GET(_ctx: APIContext): Promise<Response> {
   // Other static pages omit <lastmod> when git is unavailable.
   const staticUrls: UrlEntry[] = [
     {
+      url: loc('/en/'),
+      lastmod: gitLastmod('src/pages/en/index.astro'),
+      changefreq: 'weekly',
+      priority: 1,
+    },
+    {
       url: loc('/'),
       lastmod: gitLastmod('src/pages/index.astro') ?? today,
       changefreq: 'weekly',

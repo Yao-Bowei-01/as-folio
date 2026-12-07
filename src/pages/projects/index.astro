@@ -29,7 +29,7 @@ const hasCategories = categories.length > 0;
       <div class="projects">
         {
           projects.length === 0 ? (
-            <p style="color: var(--global-text-color-light);">No projects yet.</p>
+            <p style="color: var(--global-text-color-light);">暂无公开项目。</p>
           ) : hasCategories ? (
             categories.map((cat) => {
               const catProjects = projects.filter((p) => p.data.category === cat);
